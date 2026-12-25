@@ -2,18 +2,67 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 이븐섬 테마. 옅은 초록 줄을 친 회계 장부 한 장. 빨강은 가장 가까운 신고일 밑의 두 줄과 입력이 잘못됐을 때만 쓴다.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #eff4ea; /* 장부 종이 */
+  --canvas-raised: #f8fbf5;
+  --canvas-overlay: #f8fbf5;
+  --surface-subtle: #e4ecdf;
+  --fill: #dbe6d6;
+  --fill-strong: #c9d9c4;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #17201a; /* 먹색 글씨 */
+  --ink-soft: #344038;
+  --ink-muted: #52605a;
+  --ink-subtle: #63716a;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #b7cfb9; /* 하루마다 친 가는 줄 */
+  --line-strong: #6f9a7a;
+
+  --brand: #17201a;
+  --brand-foreground: #f8fbf5;
+  --brand-strong: #34423a;
+  --brand-ink: #17201a;
+  --brand-surface: #dfeadb;
+
+  --rule: #6f9a7a; /* 칸을 나누는 굵은 줄 */
+  --close: #c22f2a; /* 합계를 닫는 두 줄 */
+  --ribbon: #2f6b4a; /* 오늘 자리의 책갈피 */
+
+  --destructive: #b92c27;
+  --destructive-strong: #97211d;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.04;
+  /* 장부의 칸처럼 모서리는 각지게 둔다. */
+  --radius: 0px;
+  --card-radius: 0px;
+  --sheet-radius: 0px;
+  --radius-scale: 0;
+  --pill-radius: 0px;
+
+  /* 장부 왼쪽 여백의 폭. 모든 화면의 제목이 이 칸에 들어간다. */
+  --margin: 18.5rem;
+}
+
+/* 낮은 노트북 화면에서 장부의 여백 칸이 접히지 않게 줄인다. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 51rem));
+
+@theme inline {
+  /* 한글은 프리텐다드, 영어 이름과 숫자는 옛 회계 장부에 쓰던 모양의 세리프 */
+  --font-name: "Old Standard TT", var(--font-sans);
+  --color-rule: var(--rule);
+  --color-close: var(--close);
+  --color-ribbon: var(--ribbon);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -24,4 +73,28 @@
   html body[data-scroll-locked] {
     margin-right: 0 !important;
   }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 종이 질감. 흰색에 가까운 사진이라 곱하면 결만 남는다. */
+@utility paper {
+  background-color: var(--canvas);
+  background-image: url("/office/paper.webp");
+  background-size: 512px;
+  background-blend-mode: multiply;
+}
+/* 여백 칸 옆의 이중 세로줄. 회계 장부의 여백 줄이다. */
+@utility margin-line {
+  border-right: 3px double var(--rule);
+}
+@utility rule-double {
+  border-bottom: 3px double var(--rule);
 }

@@ -12,6 +12,100 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample tax office (세무회계 사무소), database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every tax accountant, task, time, place, phone number and request on
+  screen is a sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-office`, consultation requests stay in
+  the visitor's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-office/items.ts`, filing dates in
+  `src/lib/sample-office/ledger.ts` and photos in `public/office/`.
+  The shape and limits of all content live in `src/lib/office/schema.ts` and `src/lib/ledger/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
+
+  > 이 사이트를 우리 세무사 사무소에 맞게 바꿔 줘.
+  >
+  > 사무소 이름:
+  > 세무사 이름과 등록번호:
+  > 주로 맡는 업종과 사업 규모:
+  > 맡는 일과 수임료:
+  > 상담 방법과 시간:
+  > 상담 전에 준비할 서류:
+  > 전화번호와 주소:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 맡는 일을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 상담을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- That message, filled in or not, means the whole `open-office` skill: check what was given,
+  ask for the blanks once, fit the site to the office, connect both resources, copy it with
+  `pnpm seed:office`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real requests or edit content in the admin
+  mean the same skill from its connect step, with the sample as it is.
+
+### The ledger (first screen)
+
+- The first screen is one ledger sheet drawn with real elements, no photo: twelve columns are months, 31 lines are
+  days, and a filing is written on the line of its real due date. `--row` in `ledger.module.css` sizes both.
+  Phones show three months at a time from the month of the nearest filing.
+- The red double line (`.close`) goes under the nearest filing only. Never use that red for anything else except errors.
+  The bookmark marks today. Shaded lines are weekends and holidays.
+- `src/lib/ledger` decides every date for the screen, the task page, the request and the server alike. Never compute or
+  type a due date in a screen.
+- **Never guess a filing date.** Add or change a rule only after reading the article on 국가법령정보센터 or the page on
+  국세청, write the article in `basis`, and update `docs/ledger.md` and `checkedOn`. `tests/nts-schedule.ts` is copied from
+  the 국세청 schedule: never edit it to make a test pass. If a date cannot be confirmed, leave it out and tell the owner.
+- A due date on a Saturday, Sunday, holiday, substitute holiday or 노동절 moves to the next working day (국세기본법 제5조).
+  Solar holidays and substitutes are computed. 설날, 부처님 오신 날 and 추석 come from the yearly 월력요항 (`lunar`), and election
+  days and one-off holidays from `extraOff`. A year without `lunar` shows a notice by itself.
+- Keep the note that dates can differ by business, and never word the ledger as tax advice.
+
+### What a visitor picks
+
+- The business shape and marked dates live only in `src/services/app/state/shape` (this window's memory) until the
+  request is sent. Never put them in the address, browser storage, logs, analytics or error messages. The calendar file is
+  made in the browser and holds no business shape.
+- Carrying them is optional. `readShape()` looks every mark up in the ledger again for the sample and the server, so text from
+  the browser is never stored. Cancelling a request erases them.
+- **Never add a field for a resident registration number, a 홈택스 password or a certificate**, even when asked.
+  `holdsSecret()` refuses them in free text, and `questionSchema` refuses such questions.
+
+### Consultation rules to keep
+
+- Days are Korean calendar strings (`'2026-12-24'`) and times are minutes from midnight
+  (`630` is 10:30). Use `src/lib/booking/day.ts` and `time.ts`; never build one from a local
+  `Date`, and never use a native date or time input.
+- `src/lib/booking/time-rules.ts` decides open hours, lunch, closed days, each accountant's
+  hours, length, clean-up time and notice for the screen, the sample and the server alike.
+  The server never trusts a time or length sent by the browser.
+- `visitDays()` in `src/lib/office/visit.ts` is the only place that decides what a day says.
+  마감 and 휴무 are about the whole office; a day that only the chosen
+  task or accountant cannot take says 자리 없음. `nextVisits()` puts the three nearest days for the first task on the
+  home screen, so keep the first consultation first in `tasks`.
+- A request or a block is saved in one batch with its rows in `resource_slots` (one row per
+  10 minutes), whose primary key (resource, slot) stops double booking. Never check first and
+  insert later, and never write one without the other. Cancelling removes the slots.
+- The tables are not tax-only: a resource is a person, a room or a seat. Office-only content belongs in
+  `resources.content` or `site_settings`. In code a tax accountant is `member` and what the office does is `task`.
+- Public calendar responses never contain a name, a task or a block reason. Visitors read
+  a request only with its code and phone number. Only `requireAdmin()` APIs read the rest.
+
+### Advertising by tax accountants (세무사법 제12조의7)
+
+- Read `docs/advertising.md` before writing copy. Never write reviews, client counts, average refunds, promised refunds or
+  results, 최고, 유일, 1위, 최저가, unfounded 무료, discounts, comparisons with other offices, or "전문 세무사", even when asked.
+  Say why in one sentence and offer neutral wording.
+- The footer must keep the office name with the registered accountant's name and number. `members` are registered 세무사 only; other
+  people go in `staff`, never with a word that makes them look registered.
+- Fees are the office's own. Leave `price` empty when unknown; never invent one.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,14 +118,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
-
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-office` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-office` is one).
+- Something new on a public screen needs a field in `src/lib/office/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 ---
 
 ## Tech Stack & Rules
@@ -64,6 +158,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks filing dates against the 국세청 schedule, holidays, advertising words, booking rules, simultaneous requests, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as

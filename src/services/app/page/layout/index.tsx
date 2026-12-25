@@ -1,12 +1,9 @@
-import { user } from '@/services/app/api/user'
+import { connection } from 'next/server'
 import { AppLayoutClient } from './client'
 
-/**
- * Await basic user data below the parent App Router Suspense(fallback=null).
- * TODO(auth-setup): Replace the getMe mock with Better Auth session/basic profile reads.
- * Load separate member/business tables lazily through separate queries, without awaiting them here.
- */
+/** 손님 로그인은 없다. 상담 신청은 신청번호와 전화번호로 찾는다. */
 export async function AppLayout({ children }: { children: React.ReactNode }) {
-  const initialUser = await user.getMe()
-  return <AppLayoutClient initialUser={initialUser}>{children}</AppLayoutClient>
+  // 요청마다 서버에서 그린다. 실제 사이트는 DB 의 최신 내용을 담고, 견본도 빌드 때 그려 두면 본문이 빠진 HTML 이 나간다.
+  await connection()
+  return <AppLayoutClient>{children}</AppLayoutClient>
 }

@@ -1,0 +1,86 @@
+/* 줄 하나가 하루다. 칸의 높이와 적는 자리가 모두 --row 하나로 맞물린다. */
+.sheet {
+  --head: 3.25rem;
+  --row: clamp(1.1875rem, calc((100svh - 3.75rem - var(--head) - 4.5rem) / 31), 2rem);
+}
+
+.days {
+  position: relative;
+  height: calc(var(--row) * 31);
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--line) 0);
+  background-size: 100% var(--row);
+}
+
+.at {
+  position: absolute;
+  top: calc((var(--at) - 1) * var(--row));
+  height: var(--row);
+}
+
+/* 쉬는 날의 줄. 여기에 걸린 신고일은 아래 줄로 밀린다. */
+.off {
+  inset-inline: 0;
+  background: color-mix(in srgb, var(--rule) 11%, transparent);
+}
+
+/* 펜으로 왼쪽에서 오른쪽으로 적는다. */
+.ink {
+  animation: write 340ms cubic-bezier(0.4, 0, 0.3, 1) both;
+  animation-delay: calc(var(--order) * 22ms + 60ms);
+}
+
+/* 회계사가 합계를 닫을 때 긋는 두 줄 */
+.close {
+  height: 5px;
+  border-block: 1.5px solid var(--close);
+  transform-origin: left;
+  animation: rule 420ms cubic-bezier(0.3, 0, 0.2, 1) both;
+  animation-delay: 720ms;
+}
+
+.ribbon {
+  background: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%);
+  box-shadow: 1px 0 0 rgb(0 0 0 / 0.08);
+}
+
+.name {
+  font-size: clamp(0.75rem, 0.42rem + 0.72cqw, 0.9375rem);
+}
+
+/* 칸이 좁으면 날짜 숫자를 뺀다. 왼쪽 끝의 줄 번호가 날짜를 알려 준다. */
+.numeral {
+  display: none;
+}
+@container ledger (min-width: 70rem) {
+  .numeral {
+    display: inline;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -2% -20% 0);
+  }
+}
+@keyframes rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink,
+  .close {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .ribbon {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
