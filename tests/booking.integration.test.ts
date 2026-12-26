@@ -347,7 +347,17 @@ describe('관리자', () => {
     await adminMember.save(id, rest)
     await expect(close()).resolves.toBeUndefined()
   })
-  it('세무사을 더하고 차례를 바꾸고 숨긴다. 올린 사진만 쓴다', async () => {
+  it('사진이 없는 세무사에게 사진을 등록하고 다시 뺄 수 있다', async () => {
+    const [{ id, ...member }] = await adminMember.findAll()
+    const photo = { url: Object.values(uploads)[0], width: 1024, height: 1280 }
+    const read = async () => (await office.find()).members.find((item) => item.id === id)?.photo
+    expect(await read()).toBeNull()
+    await adminMember.save(id, { ...member, photo })
+    expect(await read()).toEqual(photo)
+    await adminMember.save(id, { ...member, photo: null })
+    expect(await read()).toBeNull()
+  })
+  it('세무사를 더하고 차례를 바꾸고 숨긴다. 올린 사진만 쓴다', async () => {
     const list = await adminMember.findAll()
     const { id, ...na } = list.find(({ name }) => name === '나선생')!
     await adminMember.reorder([id, ...list.filter((item) => item.id !== id).map((item) => item.id)])
@@ -357,7 +367,7 @@ describe('관리자', () => {
     await adminMember.save(id, { ...na, active: false })
     expect((await office.find()).members.map(({ name }) => name)).toEqual(['가선생', '다선생'])
     await expect(book('na', '14:00')).rejects.toThrow('받지 않는 상담')
-    await expect(adminMember.save(id, { ...na, photo: { ...na.photo, url: 'https://other.invalid/a.webp' } })).rejects.toThrow('올린 사진만')
+    await expect(adminMember.save(id, { ...na, photo: { width: 1024, height: 1280, url: 'https://other.invalid/a.webp' } })).rejects.toThrow('올린 사진만')
   })
   it('사무소 정보와 예약 질문을 고치면 화면과 신청에 바로 쓴다', async () => {
     const content = await adminOffice.find()

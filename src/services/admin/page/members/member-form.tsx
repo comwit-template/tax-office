@@ -30,7 +30,6 @@ export function MemberForm({ id, initial, onClose }: { id: string | null; initia
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (!member.photo.url) return setErrors({ photo: '사진을 골라 주세요.' })
     // 사무소 정보에서 지운 일은 저장할 때 함께 뺀다.
     const known = tasks.length ? member.taskIds.filter((item) => tasks.some((task) => task.id === item)) : member.taskIds
     const value = { ...member, career: filled(member.career), taskIds: known }
@@ -43,7 +42,7 @@ export function MemberForm({ id, initial, onClose }: { id: string | null; initia
   return (
     <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
       <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
-        <ImageField label="사진 (세로 4:5)" image={member.photo.url ? member.photo : null} onChange={(photo) => photo && set({ photo })} error={errors.photo} />
+        <ImageField label="사진 (세로 4:5)" removable image={member.photo} onChange={(photo) => set({ photo })} error={errors.photo} />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="이름" value={member.name} onChange={(name) => set({ name })} error={errors.name} />
           <TextInput label="직함" value={member.role} onChange={(role) => set({ role })} error={errors.role} />

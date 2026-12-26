@@ -12,9 +12,8 @@ import { AdminPage, AdminPageHeader, adminCard, moved } from '@/services/admin/_
 import { useAdminMember } from '@/services/admin/state/member'
 import { MemberForm } from './member-form'
 
-const NO_PHOTO = { url: '', width: 1024, height: 1280 }
 const blank = (): MemberInput => ({
-  name: '', role: '세무사', line: '', intro: '', photo: NO_PHOTO, license: '', career: [], taskIds: [], active: true,
+  name: '', role: '세무사', line: '', intro: '', photo: null, license: '', career: [], taskIds: [], active: true,
   week: Array.from({ length: 7 }, (_, day) => ({ open: day > 0 && day < 6, opensAt: 600, closesAt: 1140 })),
 })
 
@@ -32,7 +31,7 @@ export default function AdminMembers() {
           const move = (to: number) => member.actions.reorder(moved(data, index, to).map((other) => other.id))
           return (
             <li key={id} className={cn(adminCard, 'grid gap-5 p-4 sm:grid-cols-[9rem_1fr] sm:p-5', !item.active && 'bg-secondary')}>
-              <img src={item.photo.thumb ?? item.photo.url} alt="" className="aspect-[4/5] w-28 object-cover sm:w-full" />
+              {item.photo ? <img src={item.photo.thumb ?? item.photo.url} alt="" className="aspect-[4/5] w-28 object-cover sm:w-full" /> : <span aria-hidden="true" className="block aspect-[4/5] w-28 border border-border bg-neutral-100 sm:w-full" />}
               <div className="flex min-w-0 flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>

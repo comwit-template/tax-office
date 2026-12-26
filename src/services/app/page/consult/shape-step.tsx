@@ -16,14 +16,14 @@ export function ShapeStep({ office, today, shape, carry, onCarry, onMark }: { of
   const list: Entry[] = [...near, ...rest].toSorted((a, b) => (a.due < b.due ? -1 : 1))
   return (
     <>
-      <h1 className={pageTitle}>어떤 사업을 하시나요?</h1>
-      <p className="mt-3 max-w-lg text-body text-pretty text-soft-foreground">담아 두시면 세무사가 먼저 보고 기다려요.</p>
+      <h1 className={pageTitle}>사업자 정보</h1>
+      <p className="mt-3 max-w-lg text-body text-pretty text-soft-foreground">사업자 유형과 직원 유무에 따라 신고 일정이 달라집니다. 이 정보는 신청서에서 제외할 수 있습니다.</p>
       <Label className="mt-6 flex min-h-11 items-center gap-3 text-body font-semibold">
-        <Checkbox checked={carry} onCheckedChange={(on) => onCarry(on === true)} className="size-5" /> 사업 모양을 상담에 담기
+        <Checkbox checked={carry} onCheckedChange={(on) => onCarry(on === true)} className="size-5" /> 사업자 유형과 신고일 포함(선택)
       </Label>
       <div className={cn('mt-3 max-w-2xl transition-opacity', !carry && 'opacity-45')} onClickCapture={() => carry || onCarry(true)}>
         <ShapePicker ledger={office.ledger} today={today} wide />
-        <h2 className="mt-10 text-title-lg font-semibold">이야기하고 싶은 신고일</h2>
+        <h2 className="mt-10 text-title-lg font-semibold">상담할 신고일</h2>
         <ul className="mt-3 border-t border-rule">
           {list.map(({ id, rule, due }) => (
             <li key={id} className="border-b border-border">

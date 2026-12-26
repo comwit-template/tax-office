@@ -22,7 +22,7 @@ export default function Work() {
 }
 
 const EVERY: Shape[] = [{ who: 'person', vat: 'general', staff: true }, { who: 'person', vat: 'simple', staff: true }, { who: 'corp', vat: 'general', staff: true }]
-/** 이 일을 맡기면 챙기는 신고일. 달마다 있는 것은 첫 날만 적는다. */
+/** 이 일을 맡기면 챙기는 신고일. 매월 있는 것은 첫 날만 적는다. */
 function daysOf(ledger: Ledger, { ruleIds }: Task, year: number) {
   const all = new Map(EVERY.flatMap((shape) => yearEntries(ledger, shape, year)).map((entry) => [entry.id, entry]))
   return ledger.rules.filter(({ id }) => ruleIds.includes(id)).map((rule) => ({ rule, days: [...all.values()].filter((entry) => entry.rule.id === rule.id).map(({ due }) => shortDay(due)) })).filter(({ days }) => days.length)
@@ -39,7 +39,7 @@ function TaskSheet({ office, task, members, year }: { office: Office; task: Task
       text={summary}
       aside={
         <div className="mt-6 max-lg:hidden">
-          <Button asChild className="h-12 px-7 text-body"><Link href={`/consult?task=${id}`}>상담 시각 고르기</Link></Button>
+          <Button asChild className="h-12 px-7 text-body"><Link href={`/consult?task=${id}`}>상담 일시 선택</Link></Button>
           <p className="mt-3 text-label text-muted-foreground">상담 {minutes}분{members.length ? ` · ${members.map((member) => member.name).join(', ')}` : ''}</p>
         </div>
       }
@@ -56,12 +56,12 @@ function TaskSheet({ office, task, members, year }: { office: Office; task: Task
       <div className={cn('mt-10 grid gap-x-12 gap-y-9', days.length > 0 && papers.length > 0 && 'md:grid-cols-[3fr_2fr]')}>
         {days.length ? (
           <div>
-            <h3 className="text-label font-semibold">챙기는 날 <span className={cn('font-normal text-muted-foreground', figure)}>{year}</span></h3>
+            <h3 className="text-label font-semibold">신고·납부 일정 <span className={cn('font-normal text-muted-foreground', figure)}>{year}</span></h3>
             <dl className="mt-2.5 border-t border-rule">
               {days.map(({ rule, days: list }) => (
                 <div key={rule.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border py-3">
                   <dt className="text-body">{rule.title}</dt>
-                  <dd className={cn('text-title-md', figure)}>{list.length > 4 ? <><span className="font-sans text-label">달마다 </span>{list[0]}, {list[1]} …</> : list.join(', ')}</dd>
+                  <dd className={cn('text-title-md', figure)}>{list.length > 4 ? <><span className="font-sans text-label">매월 </span>{list[0]}, {list[1]} …</> : list.join(', ')}</dd>
                 </div>
               ))}
             </dl>
@@ -69,14 +69,15 @@ function TaskSheet({ office, task, members, year }: { office: Office; task: Task
         ) : null}
         {papers.length ? (
           <div>
-            <h3 className="text-label font-semibold">상담에 가져오면 좋아요</h3>
+            <h3 className="text-label font-semibold">상담 준비 서류</h3>
             <ul className="mt-2.5 border-t border-rule text-body">
               {papers.map((paper) => <li key={paper} className="border-b border-border py-3">{paper}</li>)}
             </ul>
           </div>
         ) : null}
       </div>
-      <Button asChild className="mt-8 h-13 w-full text-body lg:hidden"><Link href={`/consult?task=${id}`}>상담 시각 고르기</Link></Button>
+      <p className="mt-6 text-label text-muted-foreground lg:hidden">상담 {minutes}분{members.length ? ` · ${members.map((member) => member.name).join(', ')}` : ''}</p>
+      <Button asChild className="mt-3 h-13 w-full text-body lg:hidden"><Link href={`/consult?task=${id}`}>상담 일시 선택</Link></Button>
     </SheetSection>
   )
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { useState } from 'react'
 import { formatPhone } from '@/lib/booking'
 import { Alert } from '@/lib/components/ui/alert'
@@ -26,9 +28,9 @@ export function FindForm() {
         <Input value={code} autoCapitalize="characters" autoComplete="off" placeholder="ABCD-2345" onChange={(event) => setCode(readCode(event.target.value))} className="h-13 bg-card text-body tracking-wider uppercase" />
       </TextField>
       <TextField label="전화번호" required>
-        <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="010-0000-0000" value={phone} onChange={(event) => setPhone(formatPhone(event.target.value))} className="h-13 bg-card text-body tabular-nums" />
+        <Input type="tel" inputMode="tel" autoComplete={sampleSite ? 'off' : 'tel'} placeholder="010-0000-0000" value={phone} onChange={(event) => setPhone(formatPhone(event.target.value))} className="h-13 bg-card text-body tabular-nums" />
       </TextField>
-      {missing ? <Alert tone="destructive">맞는 신청이 없어요. 신청번호와 전화번호를 다시 확인해 주세요.</Alert> : null}
+      {missing ? <Alert tone="destructive">일치하는 내역이 없습니다. 신청번호와 전화번호를 다시 확인해 주세요.</Alert> : null}
       <Button type="submit" disabled={booking.busy || code.length < 9 || phone.length < 9} className="h-13 w-full text-body">신청 찾기</Button>
     </form>
   )

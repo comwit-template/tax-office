@@ -1,5 +1,6 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BrandMark } from '@/lib/components/brand-mark'
@@ -24,7 +25,7 @@ export function Footer({ office }: { office: Office }) {
           <p className="font-semibold">{office.koreanName}</p>
           <p>대표 세무사 {contact.owner} · 세무사 등록번호 {contact.licenseNumber}</p>
           <p>{location.address}</p>
-          <p><a href={`tel:${contact.phone}`} className="tabular-nums underline-offset-4 hover:underline">{contact.phone}</a>{contact.email ? ` · ${contact.email}` : ''}</p>
+          <p>{sampleSite ? contact.phone : <a href={`tel:${contact.phone}`} className="tabular-nums underline-offset-4 hover:underline">{contact.phone}</a>}{contact.email ? ` · ${contact.email}` : ''}</p>
           {contact.businessNumber ? <p className="text-muted-foreground">사업자등록번호 {contact.businessNumber}</p> : null}
         </address>
         <nav aria-label="아래 메뉴">

@@ -10,7 +10,7 @@ import { SheetSection } from '@/services/app/_components'
 /** 맡는 일. 장부의 줄처럼 한 줄에 하나씩 적는다. */
 export function TaskRows({ tasks }: { tasks: Task[] }) {
   return (
-    <SheetSection title="맡는 일" text="필요한 것만 골라 맡기세요." className="lg:pt-0 lg:pb-0 lg:pr-0 lg:pl-0 xl:pl-0 xl:pr-0 max-sm:px-0">
+    <SheetSection title="맡는 일" text="업무별 상담 시간과 준비 서류를 확인할 수 있습니다." className="lg:pt-0 lg:pb-0 lg:pr-0 lg:pl-0 xl:pl-0 xl:pr-0 max-sm:px-0">
       <ul className="border-rule max-lg:border-t">
         {tasks.map(({ id, name, summary }) => (
           <li key={id} className="border-b border-border last:border-b-0">

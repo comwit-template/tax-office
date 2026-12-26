@@ -11,16 +11,17 @@ export function ConfirmStep({ office, today, visit, person, shape, questions }: 
   const read = readShape(office, shape, today)
   const kept = 'shape' in read ? read.shape : null
   const rows = [
-    ['맡길 일', `${task.name}, 상담 ${task.minutes}분`],
+    ['상담 업무', `${task.name}, 상담 ${task.minutes}분`],
     ['세무사', member.name],
-    ['시각', `${dayLabel(day)} ${clockLabel(start)}`],
+    ['상담 일시', `${dayLabel(day)} ${clockLabel(start)}`],
     ['신청자', [person.name, person.phone].filter(Boolean).join(' · ')],
     ...questions.flatMap(({ id, label }) => (person.answers[id] ? [[label, person.answers[id]]] : [])),
-    ['사업 모양', kept ? shapeLines(kept).join('\n') : '담지 않았어요'],
+    ['사업자 정보', kept ? shapeLines(kept).join('\n') : '미포함'],
   ]
   return (
     <>
-      <h1 className={pageTitle}>이대로 신청할까요?</h1>
+      <h1 className={pageTitle}>신청 내용 확인</h1>
+      {sampleSite ? <p className="mt-3 text-body text-soft-foreground">이 브라우저에만 견본 신청을 저장합니다. 사무소에 접수되지 않으며 예약 확정이나 연락은 없습니다.</p> : null}
       <dl className="mt-8 border-t border-rule">
         {rows.map(([name, value]) => (
           <div key={name} className="grid gap-0.5 border-b border-border py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -29,15 +30,14 @@ export function ConfirmStep({ office, today, visit, person, shape, questions }: 
           </div>
         ))}
       </dl>
-      <h2 className="mt-10 text-title-lg font-semibold">신청한 다음에는</h2>
-      <p className="mt-2 max-w-2xl text-body text-pretty text-soft-foreground">사무소에서 확인하고 전화나 문자로 확정을 알려 드려요. 상담 전에는 주민등록번호, 홈택스 비밀번호, 인증서를 여쭤보지 않아요.</p>
+      <h2 className="mt-10 text-title-lg font-semibold">상담 전 안내</h2>
+      <p className="mt-2 max-w-2xl text-body text-pretty text-soft-foreground">{sampleSite ? null : '사무소에서 신청 내용을 확인한 후 전화나 문자로 예약 확정을 안내합니다. '}상담 전에는 주민등록번호, 홈택스 비밀번호, 인증서를 요청하지 않습니다.</p>
       {task.papers.length ? (
         <>
-          <h2 className="mt-8 text-title-lg font-semibold">가져오시면 좋아요</h2>
+          <h2 className="mt-8 text-title-lg font-semibold">상담 준비 서류</h2>
           <p className="mt-2 text-body text-soft-foreground">{task.papers.join(', ')}</p>
         </>
       ) : null}
-      {sampleSite ? <p className="mt-8 border-t border-border pt-4 text-label text-muted-foreground">연결하기 전이라 신청해도 사무소에 접수되지 않아요.</p> : null}
     </>
   )
 }

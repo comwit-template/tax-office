@@ -27,7 +27,7 @@ export function LedgerSheet({ office, view, className }: { office: Office; view:
     <div className={cn(styles.sheet, 'paper grid border-b border-rule lg:grid-cols-[var(--margin)_minmax(0,1fr)]', className)}>
       <div className="grid gap-x-10 border-rule max-lg:grid-cols-[17rem_1fr] max-lg:border-b max-lg:px-8 max-lg:py-7 lg:margin-line lg:flex lg:flex-col lg:px-7 lg:pt-5 lg:pb-4 short:pt-3.5 short:pb-3">
         <div>
-          <h1 className="text-title-md font-semibold tracking-[-0.02em]">내 사업의 일 년</h1>
+          <h1 className="text-title-md font-semibold tracking-[-0.02em]">연간 세금 신고 일정</h1>
           <div className="mt-1 flex items-center justify-between">
             <p aria-live="polite" className={cn('text-[4.25rem] leading-none tracking-[-0.02em] short:text-[3.25rem]', figure)}>{year}<span className="sr-only">년 장부</span></p>
             <div className="-mr-2.5 flex">
@@ -91,7 +91,7 @@ export function LedgerSheet({ office, view, className }: { office: Office; view:
           })}
         </div>
         <div className="flex min-h-8.5 flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-rule py-2 pr-4 pl-9 text-caption text-muted-foreground">
-          <p>{ledger.note}{view.sure ? null : ` ${year}년은 설날과 추석 날짜를 넣기 전이라 하루이틀 달라질 수 있어요.`}</p>
+          <p>{ledger.note}{view.sure ? null : ` ${year}년은 설·추석 일정에 따라 기한이 하루 이틀 달라질 수 있습니다.`}</p>
           <p className="whitespace-nowrap">한 해 <span className={cn('text-body text-foreground', figure)}>{total}</span>번 · {ledger.checkedOn.replaceAll('-', '.')} 법과 국세청 안내로 확인</p>
         </div>
       </div>

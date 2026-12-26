@@ -16,8 +16,8 @@ export default function People() {
       <h1 className="sr-only">세무사</h1>
       {members.map((member, index) => (
         <SheetSection key={member.id} id={member.slug} title={member.name} text={<>{member.role}<br /><span className="text-label text-muted-foreground">세무사 등록번호 {member.license}</span></>} aside={<Button asChild className="mt-6 h-12 px-7 text-body max-lg:hidden"><Link href={`/consult?member=${member.slug}`}>{member.name} 상담 신청</Link></Button>}>
-          <div className="grid gap-x-14 gap-y-8 md:grid-cols-[minmax(0,25rem)_1fr]">
-            <Photo image={member.photo} alt={`${member.name} ${member.role}`} eager={index === 0} sizes="(min-width: 768px) 25rem, 100vw" className="aspect-[4/5] w-full" />
+          <div className="grid gap-x-14 gap-y-4 md:grid-cols-[minmax(0,25rem)_1fr]">
+            <Photo image={member.photo} alt={`${member.name} ${member.role}`} eager={index === 0} sizes="(min-width: 768px) 25rem, 128px" className="aspect-[4/5] w-32 md:w-full" />
             <div>
               <p className="text-[1.375rem] leading-[1.5] font-semibold tracking-[-0.025em] text-pretty lg:text-[1.75rem]">{member.line}</p>
               <p className="mt-4 max-w-lg text-body text-pretty text-soft-foreground">{member.intro}</p>
@@ -26,9 +26,9 @@ export default function People() {
                   {member.career.map((line) => <li key={line} className="border-b border-border py-3">{line}</li>)}
                 </ul>
               ) : null}
-              <h3 className="mt-8 text-label font-semibold">맡는 일</h3>
+              <h3 className="mt-4 md:mt-8 text-label font-semibold">맡는 일</h3>
               <p className="mt-2 text-body leading-relaxed text-soft-foreground">{info.tasks.filter(({ id }) => member.taskIds.includes(id)).map(({ name }) => name).join(', ')}</p>
-              <Button asChild className="mt-8 h-13 w-full text-body lg:hidden"><Link href={`/consult?member=${member.slug}`}>{member.name} 상담 신청</Link></Button>
+              <Button asChild className="mt-5 h-13 w-full text-body lg:hidden"><Link href={`/consult?member=${member.slug}`}>{member.name} 상담 신청</Link></Button>
             </div>
           </div>
         </SheetSection>
@@ -44,7 +44,7 @@ function Timetable({ office, members }: { office: Office; members: Member[] }) {
   const week: Day[] = Array.from({ length: 5 }, (_, index) => `2028-01-0${index + 3}`)
   const hours = { ...office.hours, closures: [] }
   return (
-    <SheetSection title="상담 시간표" text="점심시간은 뺐어요. 전화 상담도 같은 시간에 해요.">
+    <SheetSection title="상담 시간표" text="방문·전화 상담 모두 아래 시간에 가능합니다. 점심시간은 제외했습니다.">
       <div className="no-scrollbar -mx-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
         <table className="w-full min-w-[42rem] border-t border-rule text-body tabular-nums">
           <thead>
@@ -76,7 +76,7 @@ function Timetable({ office, members }: { office: Office; members: Member[] }) {
           <dl className="mt-2.5 max-w-md border-t border-rule text-body">
             {office.staff.map(({ name, role }) => <div key={name} className="flex justify-between gap-6 border-b border-border py-3"><dt>{name}</dt><dd className="text-soft-foreground">{role}</dd></div>)}
           </dl>
-          <p className="mt-3 text-label text-muted-foreground">세무 상담과 신고 대리는 세무사가 해요.</p>
+          <p className="mt-3 text-label text-muted-foreground">세무사가 상담과 신고 대리를 맡습니다.</p>
         </div>
       ) : null}
     </SheetSection>

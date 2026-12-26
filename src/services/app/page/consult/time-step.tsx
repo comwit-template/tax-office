@@ -13,7 +13,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
   const groups = groupTimes(times)
   return (
     <>
-      <h1 className={pageTitle}>언제가 좋으세요?</h1>
+      <h1 className={pageTitle}>상담 일시 선택</h1>
       {able.length > 1 ? (
         <div role="radiogroup" aria-label="세무사" className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-8 lg:px-0">
           {[null, ...able].map((item) => {
@@ -31,8 +31,8 @@ export function TimeStep({ draft }: { draft: Draft }) {
               >
                 {item ? <Photo image={item.photo} alt="" sizes="64px" className="h-full w-13 object-[50%_20%]" /> : null}
                 <span>
-                  <span className="block text-body font-medium">{item?.name ?? '누구든 좋아요'}</span>
-                  <span className="block text-caption font-normal opacity-80">{item?.role ?? '빈 시각이 가장 많아요'}</span>
+                  <span className="block text-body font-medium">{item?.name ?? '세무사 미지정'}</span>
+                  <span className="block text-caption font-normal opacity-80">{item?.role ?? '전체 일정'}</span>
                 </span>
               </Button>
             )
@@ -49,7 +49,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
             </>
           ) : (
             <p className="text-body text-muted-foreground xl:pt-3">
-              {askedDay ? `${dayLabel(askedDay.day)}은 ${askedDay.state === 'away' ? '이 상담을 할 수 있는 시각이 없어요' : `${DAY_NOTE[askedDay.state]}예요`}. 다른 날을 골라 주세요.` : '날짜를 고르면 시각이 나와요.'}
+              {askedDay ? `${dayLabel(askedDay.day)} · ${askedDay.state === 'away' ? '해당 업무의 상담 시간이 없습니다' : `${DAY_NOTE[askedDay.state]}입니다`}. 다른 날을 골라 주세요.` : '날짜를 선택하면 가능한 시간을 확인할 수 있습니다.'}
             </p>
           )}
         </div>

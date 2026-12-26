@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { sampleSite } from '@/lib/site-mode'
 import Link from 'next/link'
 import { CheckIcon, CopyIcon, ExternalLinkIcon, PhoneIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
@@ -24,7 +25,7 @@ export default function Location() {
           <p className="mt-6 flex flex-wrap gap-2 lg:flex-col lg:items-start">
             <CopyButton text={location.address} />
             {location.mapUrl ? <Button asChild variant="outline" className="h-12 bg-transparent px-5"><Link href={location.mapUrl} prefetch={false} target="_blank" rel="noreferrer"><ExternalLinkIcon /> 지도에서 열기</Link></Button> : null}
-            <Button asChild variant="outline" className="h-12 bg-transparent px-5"><a href={`tel:${contact.phone}`}><PhoneIcon /> <span className="tabular-nums">{contact.phone}</span></a></Button>
+            {sampleSite ? null : <Button asChild variant="outline" className="h-12 bg-transparent px-5"><a href={`tel:${contact.phone}`}><PhoneIcon /> <span className="tabular-nums">{contact.phone}</span></a></Button>}
           </p>
         }
         className="lg:pt-0 lg:pr-0 lg:pb-0 lg:pl-0 xl:pr-0 xl:pl-0"

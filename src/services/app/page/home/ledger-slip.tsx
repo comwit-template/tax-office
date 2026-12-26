@@ -36,22 +36,22 @@ export function LedgerSlip({ office, view, entry, className }: { office: Office;
       </p>
       <h2 className="mt-2 text-title-md leading-snug font-semibold tracking-[-0.02em]">{rule.title}</h2>
       <p className="mt-0.5 text-label text-soft-foreground">{covers}, {RULE_KINDS[rule.kind]}</p>
-      <h3 className="mt-3.5 text-caption short:mt-2 text-muted-foreground">모아 둘 것</h3>
+      <h3 className="mt-3.5 text-caption short:mt-2 text-muted-foreground">준비 서류</h3>
       <ul className="mt-1 text-label">
         {rule.papers.map((paper) => <li key={paper} className="border-b border-border py-1.5 leading-snug short:py-1">{paper}</li>)}
       </ul>
       {moved || rule.note ? <p className="mt-2.5 text-caption leading-relaxed text-pretty text-muted-foreground">{[moved, rule.note].filter(Boolean).join(' ')}</p> : null}
       <p className="mt-1 text-caption text-muted-foreground">{rule.basis}</p>
-      <div className="mt-auto pt-3 short:mt-0">
-        <div className="grid grid-cols-2 gap-2">
-          <Button type="button" variant="outline" aria-pressed={marked} onClick={() => view.mark(entry.id)} className={cn('h-11 border-foreground bg-transparent px-2', marked && 'bg-secondary')}>
-            {marked ? <CheckIcon /> : null}{marked ? '표시했어요' : '날짜 표시'}
+      <div className="pt-4">
+        <div className="grid grid-cols-[auto_1fr] gap-2">
+          <Button type="button" variant="outline" aria-pressed={marked} onClick={() => view.mark(entry.id)} className={cn('h-11 border-rule bg-transparent px-2', marked && 'bg-secondary')}>
+            {marked ? <CheckIcon /> : null}{marked ? '표시 해제' : '날짜 표시'}
           </Button>
-          <Button asChild className="h-11 px-2"><Link href={`/consult?task=${taskForRule(office, rule.id).id}`}>상담 신청</Link></Button>
+          <Button asChild className="h-11 px-2"><Link href={`/consult?task=${taskForRule(office, rule.id).id}`}>상담 일시 선택</Link></Button>
         </div>
         {marks.length ? (
           <Button type="button" variant="link" className="mt-1 h-10 w-full px-0 text-foreground underline decoration-rule underline-offset-[6px]" onClick={() => saveCalendar(marks)}>
-            <CalendarDaysIcon /> 표시한 {marks.length}일을 휴대폰 달력에 넣기
+            <CalendarDaysIcon /> 선택한 일정 {marks.length}건 달력 파일 받기
           </Button>
         ) : null}
       </div>

@@ -90,10 +90,10 @@ export function rowsOf(entries: { due: Day }[], size = 31): number[] {
 /** 오늘까지 남은 날 */
 export function leftLabel(due: Day, today: Day): string {
   const left = daysBetween(today, due)
-  return left > 0 ? `${left}일 남았어요` : left === 0 ? '오늘까지예요' : '지난 날이에요'
+  return left > 0 ? `${left}일 남음` : left === 0 ? '오늘 마감' : '기한 지남'
 }
 /** 원래 날과 미룬 까닭 */
-export const movedLabel = ({ lawful, due, moved }: Entry): string | null => (moved ? `${shortDay(lawful)}이 쉬는 날(${moved})이라 ${shortDay(due)}까지예요.` : null)
+export const movedLabel = ({ lawful, due, moved }: Entry): string | null => (moved ? `기한 변경 · ${shortDay(lawful)}(${moved}) → ${shortDay(due)}` : null)
 
 export const shapeLabel = (shape: Shape): string =>
   [shape.who === 'corp' ? '법인' : '개인', shape.who === 'corp' ? '' : shape.vat === 'simple' ? '간이과세' : '일반과세', shape.staff ? '직원 있음' : '직원 없음'].filter(Boolean).join(' · ')

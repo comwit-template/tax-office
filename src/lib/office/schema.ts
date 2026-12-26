@@ -131,7 +131,7 @@ export const memberSchema = z.object({
   line: text(60, '한 줄 소개'),
   intro: text(300, '소개'),
   /** 세로 4:5 */
-  photo: imageSchema,
+  photo: imageSchema.nullable(),
   /** 한국세무사회 등록번호. 비워 둘 수 없다. */
   license: text(30, '세무사 등록번호'),
   /** 확인한 약력만 적는다. */

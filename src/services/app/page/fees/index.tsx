@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import Link from 'next/link'
 import { Button } from '@/lib/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -24,7 +26,7 @@ export default function Fees() {
       </dl>
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-8 lg:px-12 xl:px-16">
         <Button asChild className="h-13 px-8 text-body"><Link href="/consult">상담 신청</Link></Button>
-        <p className="text-label text-muted-foreground">먼저 물어보고 싶으면 <a href={`tel:${contact.phone}`} className="tabular-nums underline underline-offset-4">{contact.phone}</a>로 전화해 주세요.</p>
+        {sampleSite ? null : <p className="text-label text-muted-foreground">수임료 문의 <a href={`tel:${contact.phone}`} className="tabular-nums underline underline-offset-4">{contact.phone}</a></p>}
       </div>
     </SheetSection>
   )

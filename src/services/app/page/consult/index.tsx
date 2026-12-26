@@ -45,7 +45,7 @@ function ConsultSteps({ view }: { view: OfficeView }) {
       name: !person.name.trim() ? '이름을 적어 주세요.' : holdsSecret(person.name) ? SECRET_NOTE : undefined,
       phone: phone.success ? undefined : '전화번호를 확인해 주세요.',
       answers: 'error' in read ? read.error : undefined,
-      agreed: person.agreed ? undefined : '동의해야 신청할 수 있어요.',
+      agreed: person.agreed ? undefined : '필수 동의 항목을 확인해 주세요.',
     }
     setErrors(found)
     const first = (['name', 'phone', 'answers', 'agreed'] as const).find((key) => found[key])

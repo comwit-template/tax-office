@@ -15,7 +15,7 @@ export const shapeSchema = z.object({
 })
 
 /** 신고해서 내는 것, 고지서를 받아 내는 것, 서류만 내는 것 */
-export const RULE_KINDS = { file: '신고하고 내요', notice: '고지서로 내요', submit: '서류를 내요' } as const
+export const RULE_KINDS = { file: '신고·납부', notice: '고지서 납부', submit: '서류 제출' } as const
 
 /** 해마다 돌아오는 날 하나. day 가 31 이면 그 달의 말일이다. 쉬는 날이면 미루는 일은 계산할 때 한다. */
 export const ruleDateSchema = z.object({

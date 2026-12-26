@@ -22,7 +22,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '맡길 일 고르기' }
 export const Time: Story = {
-  name: '세무사와 시각 고르기',
+  name: '세무사와 상담 일시 선택',
   parameters: { nextjs: { navigation: { pathname: '/consult', query: { task: first.id } } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -37,11 +37,11 @@ export const Picking: Story = {
   },
 }
 export const Shape: Story = {
-  name: '사업 모양 담기',
+  name: '사업자 정보 선택',
   parameters: { nextjs: { navigation: { pathname: '/consult', query: { ...chosen, step: 'shape' } } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const carry = await canvas.findByRole('checkbox', { name: '사업 모양을 상담에 담기' })
+    const carry = await canvas.findByRole('checkbox', { name: '사업자 유형과 신고일 포함(선택)' })
     await expect(carry).not.toBeChecked()
     await userEvent.click(canvas.getByRole('radio', { name: '법인' }))
     await expect(carry).toBeChecked()

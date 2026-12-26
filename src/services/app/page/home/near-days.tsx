@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import Link from 'next/link'
 import { clockLabel, dayLabel, shortDay, WEEKDAYS, weekday } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
@@ -16,13 +18,13 @@ export function NearDays({ office, members }: { office: Office; members: Member[
   const next = calendar ? nextVisits(office, members, calendar, first) : null
   return (
     <SheetSection
-      title="가까운 상담 시간"
-      text="장부에서 고른 사업 모양과 표시한 날을 함께 가져가요."
+      title="첫 상담 가능 시간"
+      text="상담 신청 시 사업자 유형과 표시한 신고일을 포함할 수 있습니다."
       aside={<Button asChild className="mt-6 h-13 px-8 text-body max-lg:hidden"><Link href="/consult">상담 신청</Link></Button>}
       className="lg:pt-0 lg:pb-0 lg:pr-0 lg:pl-0 xl:pl-0 xl:pr-0"
     >
       {failed || next?.length === 0 ? (
-        <p className="text-body text-pretty lg:p-16">{failed ?? '지금은 비어 있는 날이 없어요.'} 전화로 물어봐 주세요. <a href={`tel:${office.contact.phone}`} className="tabular-nums underline underline-offset-4">{office.contact.phone}</a></p>
+        <p className="text-body text-pretty lg:p-16">{failed ?? '현재 선택할 수 있는 시간이 없습니다.'} {sampleSite ? null : <a href={`tel:${office.contact.phone}`} className="tabular-nums underline underline-offset-4">전화 문의 {office.contact.phone}</a>}</p>
       ) : (
         <ul className="grid border-rule max-lg:border-y md:grid-cols-3 lg:h-full">
           {(next ?? [null, null, null]).map((item, index) => (
